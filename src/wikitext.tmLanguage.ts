@@ -383,7 +383,7 @@ const wikitext = /* #__PURE__ */((): LanguageRegistration => {
 		internalLink = {
 			name: link,
 			begin: // eslint-disable-next-line @stylistic/max-len
-			String.raw`(?i)(?<!(?<!\[)\[)(\[\[)(?!\[)(?!$1)(\s*(?::\s*)?(?:$2)\s*:)?([^]\n#<>\[{|}]*(?:#[^]\n\[{|}]*)?)`,
+				String.raw`(?i)(?<!(?<!\[)\[)(\[\[)(?!\[)(?!$1)(\s*(?::\s*)?(?:$2)\s*:)?([^]\n#<>\[{|}]*(?:#[^]\n\[{|}]*)?)`,
 			end: linkEnd,
 			captures: {
 				1: linkBracket,

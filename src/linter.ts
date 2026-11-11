@@ -1,5 +1,5 @@
 import {getObject} from '@bhsd/browser';
-import {toIRange} from './lsp.js';
+import {toIRange, guardedPromise} from './lsp.js';
 import type * as Monaco from 'monaco-editor';
 import type {editor, MarkerSeverity} from 'monaco-editor';
 import type {QuickFixData} from 'wikiparser-node';
@@ -47,7 +47,13 @@ export default (monaco: typeof Monaco): void => {
 				return;
 			}
 			(async () => {
-				linter.diagnostics = clear ? [] : await linter.lint!(m.getValue(), linter.option);
+				const diagnostics = clear
+					? []
+					: await guardedPromise(() => linter.lint!(m.getValue(), linter.option), m);
+				if (!diagnostics) {
+					return;
+				}
+				linter.diagnostics = diagnostics;
 				monaco.editor.setModelMarkers(m, 'Linter', linter.diagnostics);
 				linter.glyphs = m.deltaDecorations(
 					linter.glyphs,
@@ -85,11 +91,15 @@ export default (monaco: typeof Monaco): void => {
 		this.linter = {glyphs: []};
 		const lang = this.getLanguageId();
 		if (linterGetters.has(lang)) {
-			Object.assign(this.linter, await linterGetters.get(lang)!(this));
-			this.onDidChangeContent(() => {
+			try {
+				Object.assign(this.linter, await linterGetters.get(lang)!(this));
+				this.onDidChangeContent(() => {
+					update(this);
+				});
 				update(this);
-			});
-			update(this);
+			} catch {
+				delete this.linter;
+			}
 		}
 	}
 

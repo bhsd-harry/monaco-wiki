@@ -2,7 +2,7 @@ import { prepareDoneBtn, hideOptGroup, addOption, changeHandler, hashChangeHandl
 (async () => {
     const tests = await (await fetch('/wikiparser-node/test/parserTests.json')).json(), key = 'monaco-wiki-done', dones = new Set(JSON.parse(localStorage.getItem(key))), input = document.getElementById('search'), select = document.querySelector('select'), btn = document.querySelector('button'), container = document.querySelector('#container'), pre = document.querySelector('pre');
     localStorage.setItem('codemirror-mediawiki-addons', '[]');
-    const m = (await monaco).editor.createModel('', 'wikitext'), editor = (await monaco).editor.create(container, {
+    const Monaco = (await monaco).editor, m = Monaco.createModel('', 'wikitext'), editor = Monaco.create(container, {
         model: m,
         automaticLayout: true,
         theme: 'monokai',

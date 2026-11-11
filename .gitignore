@@ -3,5 +3,6 @@ dist/
 !/dist/all.min.js
 /build
 /package-lock.json
-.eslintcache
-.stylelintcache
+/.eslintcache
+/.stylelintcache
+/.coderabbit.yaml

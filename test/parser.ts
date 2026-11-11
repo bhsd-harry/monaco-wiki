@@ -4,7 +4,7 @@ import lang from '../src/wikitext.tmLanguage.js';
 import type {Grammar} from 'shiki/core';
 import type {StateStack} from '@shikijs/vscode-textmate';
 
-const entities = {'<': '&lt;', '>': '&gt', '&': '&amp;'};
+const entities = {'<': '&lt;', '>': '&gt;', '&': '&amp;'};
 
 export const getGrammar = async (): Promise<Grammar> =>
 	(await getHighlighter(lang, Parser.getConfig())).getLanguage('wikitext');

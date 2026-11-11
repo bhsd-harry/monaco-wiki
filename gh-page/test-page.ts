@@ -18,8 +18,9 @@ import type {Test} from '@bhsd/test-util/parser';
 		container = document.querySelector<HTMLDivElement>('#container')!,
 		pre = document.querySelector('pre')!;
 	localStorage.setItem('codemirror-mediawiki-addons', '[]');
-	const m = (await monaco).editor.createModel('', 'wikitext'),
-		editor = (await monaco).editor.create(container, {
+	const Monaco = (await monaco).editor,
+		m = Monaco.createModel('', 'wikitext'),
+		editor = Monaco.create(container, {
 			model: m,
 			automaticLayout: true,
 			theme: 'monokai',

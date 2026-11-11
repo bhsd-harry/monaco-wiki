@@ -3,7 +3,8 @@
 
 	const container = document.querySelector<HTMLDivElement>('#container')!,
 		languages = [...document.querySelectorAll<HTMLInputElement>('input[name="language"]')],
-		editor = (await monaco).editor.create(container, {
+		Monaco = (await monaco).editor,
+		editor = Monaco.create(container, {
 			automaticLayout: true,
 			theme: 'monokai',
 			wordWrap: 'on',
@@ -27,7 +28,7 @@
 			}
 			const value = editor.getValue();
 			editor.getModel()?.dispose();
-			editor.setModel((monaco as unknown as Awaited<typeof monaco>).editor.createModel(value, lang));
+			editor.setModel(Monaco.createModel(value, lang));
 			editor.updateOptions({
 				wordWrap: isMediaWiki ? 'on' : 'off',
 				unicodeHighlight: {

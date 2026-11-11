@@ -237,7 +237,6 @@
 		"unicorn/prefer-optional-catch-binding": "error",
 		"unicorn/prefer-prototype-methods": "error",
 		"unicorn/prefer-reflect-apply": "error",
-		"unicorn/prefer-regexp-test": "error",
 		"unicorn/prefer-single-call": "error",
 		"unicorn/prefer-spread": "error",
 		"unicorn/prefer-string-raw": "error",
@@ -597,9 +596,6 @@
 			"files": [
 				"src/*.ts"
 			],
-			"excludeFiles": [
-				"src/all.ts"
-			],
 			"rules": {
 				"no-restricted-globals": [
 					"error",
@@ -609,6 +605,7 @@
 		}
 	],
 	"options": {
+		"denyWarnings": true,
 		"reportUnusedDisableDirectives": "warn",
 		"respectEslintDisableDirectives": false
 	}

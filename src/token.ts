@@ -49,11 +49,12 @@ const defineExtGrammar = (wikixml: IRawRule, rule: string, options: string[]): v
 };
 
 export default async (
-	wikitext: LanguageRegistration,
+	grammar: LanguageRegistration,
 	parserConfig: Config,
 	themes: ThemeRegistrationRaw[] = [],
 ): Promise<HighlighterCore> => {
-	const {repository, patterns} = wikitext,
+	const wikitext = structuredClone(grammar),
+		{repository, patterns} = wikitext,
 		magicWords = repository['magic-words']!.repository!,
 		variables = magicWords['variables']!,
 		parserFunctions = magicWords['parser-function']!.patterns!,

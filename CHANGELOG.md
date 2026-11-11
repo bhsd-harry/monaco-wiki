@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## v3.1.3
+
+*2026-11-29*
+
+**Fixed**
+
+- Potential issues if the Wikitext content is updated while the LSP is still calculating previous results
+
 ## v3.1.2
 
 *2026-11-08*

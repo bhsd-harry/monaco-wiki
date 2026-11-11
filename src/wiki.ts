@@ -26,13 +26,14 @@ document.head.append(style);
 
 const load = async (cdn = baseCDN): Promise<typeof Monaco> => {
 	const vs = `${cdn}/npm/monaco-editor@0.55.1/min/vs`;
-	await new Promise(resolve => {
+	await new Promise((resolve, reject) => {
 		const script = document.createElement('script');
 		script.src = `${vs}/loader.js`;
 		script.addEventListener('load', resolve);
+		script.addEventListener('error', reject);
 		document.head.append(script);
 	});
-	const requirejs = globalThis.require as unknown as Require,
+	const requirejs = (globalThis as typeof globalThis & {require: Require}).require,
 		config: RequireConfig = {paths: {vs}},
 		isMW = typeof mediaWiki === 'object' && isGlobal('mediaWiki');
 	let langs: string[] | undefined;
@@ -41,34 +42,38 @@ const load = async (cdn = baseCDN): Promise<typeof Monaco> => {
 		langs = mw.language.getFallbackLanguageChain();
 	}
 	requirejs.config(config);
-	return new Promise(resolve => {
+	return new Promise((resolve, reject) => {
 		requirejs(['vs/editor/editor.main'], async () => {
-			await registerWiki(
-				monaco,
-				{
-					parserConfig: isMW,
-					langs,
-					cdn,
-					themes: [light, monokai],
-					lintConfig: () => ({
-						...getCmObject('wikilint'),
-						css: getCmObject('Stylelint'),
-					}),
-				},
-			);
-			registerJavaScript(monaco, {
-				cdn: `${cdn}/npm/@bhsd/eslint-browserify@10`,
-				lintConfig: () => getCmObject('ESLint'),
-			});
-			registerCSS(monaco, {
-				cdn: `${cdn}/npm/@bhsd/stylelint-browserify`,
-				lintConfig: () => getCmObject('Stylelint'),
-			});
-			registerLua(monaco, {
-				cdn: `${cdn}/npm/luacheck-browserify`,
-				lintConfig: () => getCmObject('Luacheck'),
-			});
-			resolve(monaco);
+			try {
+				await registerWiki(
+					monaco,
+					{
+						parserConfig: isMW,
+						langs,
+						cdn,
+						themes: [light, monokai],
+						lintConfig: () => ({
+							...getCmObject('wikilint'),
+							css: getCmObject('Stylelint'),
+						}),
+					},
+				);
+				registerJavaScript(monaco, {
+					cdn: `${cdn}/npm/@bhsd/eslint-browserify@10`,
+					lintConfig: () => getCmObject('ESLint'),
+				});
+				registerCSS(monaco, {
+					cdn: `${cdn}/npm/@bhsd/stylelint-browserify@18`,
+					lintConfig: () => getCmObject('Stylelint'),
+				});
+				registerLua(monaco, {
+					cdn: `${cdn}/npm/luacheck-browserify`,
+					lintConfig: () => getCmObject('Luacheck'),
+				});
+				resolve(monaco);
+			} catch (e) {
+				reject(e); // eslint-disable-line @typescript-eslint/prefer-promise-reject-errors
+			}
 		});
 	});
 };

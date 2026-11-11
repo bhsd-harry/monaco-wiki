@@ -1,7 +1,7 @@
 "use strict";
 (async () => {
     localStorage.removeItem('codemirror-mediawiki-addons');
-    const container = document.querySelector('#container'), languages = [...document.querySelectorAll('input[name="language"]')], editor = (await monaco).editor.create(container, {
+    const container = document.querySelector('#container'), languages = [...document.querySelectorAll('input[name="language"]')], Monaco = (await monaco).editor, editor = Monaco.create(container, {
         automaticLayout: true,
         theme: 'monokai',
         wordWrap: 'on',
@@ -21,7 +21,7 @@
             }
             const value = editor.getValue();
             (_b = editor.getModel()) === null || _b === void 0 ? void 0 : _b.dispose();
-            editor.setModel(monaco.editor.createModel(value, lang));
+            editor.setModel(Monaco.createModel(value, lang));
             editor.updateOptions({
                 wordWrap: isMediaWiki ? 'on' : 'off',
                 unicodeHighlight: {
