@@ -1,10 +1,9 @@
 import Parser from 'wikiparser-node';
+import {esc} from '@bhsd/test-util/parser';
 import getHighlighter from '../src/token.js';
 import lang from '../src/wikitext.tmLanguage.js';
 import type {Grammar} from 'shiki/core';
 import type {StateStack} from '@shikijs/vscode-textmate';
-
-const entities = {'<': '&lt;', '>': '&gt;', '&': '&amp;'};
 
 export const getGrammar = async (): Promise<Grammar> =>
 	(await getHighlighter(lang, Parser.getConfig())).getLanguage('wikitext');
@@ -31,7 +30,7 @@ export default (wikitext: string, grammar: Grammar): string => {
 			return '</>'.repeat(l - j)
 				+ scopes.slice(j).map(s => `<${s.replace('.wikitext', '')}>`)
 					.join('')
-					+ part.replaceAll(/[<>&]/gu, m => entities[m as '<' | '>' | '&']);
+					+ esc(part);
 		}).join('');
 	}).join(String.raw`\n`) + '</>'.repeat(last.length);
 };

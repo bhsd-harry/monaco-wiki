@@ -1,10 +1,11 @@
-import config, {browser, getOxlintConfig} from '@bhsd/code-standard';
+import config, {browser, reDoS, getOxlintConfig} from '@bhsd/code-standard';
 
 const oxlintConfig = getOxlintConfig([
 	{
 		ignores: ['gh-page/*.js'],
 	},
 	...config,
+	...reDoS,
 	browser,
 	{
 		files: ['src/*.ts'],

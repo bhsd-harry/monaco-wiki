@@ -28,22 +28,23 @@
 	},
 	"scripts": {
 		"ls": "npm i --package-lock-only && npm ls --package-lock-only -a --omit=dev",
-		"prepublishOnly": "npm run build && gsed -i '/\\/\\/# sourceMappingURL=/d' dist/*.min.js",
+		"prepublishOnly": "node --run build && gsed -i '/\\/\\/# sourceMappingURL=/d' dist/*.min.js",
+		"lint:dist": "tsc -p tsconfig.dist.json && tsc -p tsconfig.dist.json --module nodenext",
 		"lint:ts": "tsc --noEmit && tsc -p gh-page/tsconfig.json --noEmit && tsc -p test/tsconfig.json --noEmit && tsc -p bundle/tsconfig.json && oxlint && eslint --cache .",
 		"lint:css": "stylelint --cache gh-page/*.css",
 		"lint:md": "myMarkdownlint",
 		"lint:bundle": "eslint --no-config-lookup --no-inline-config --rule 'no-unused-vars: [2, {args: none, varsIgnorePattern: ^_+$}]' build/*.js",
-		"lint": "npm run lint:ts && npm run lint:css && npm run lint:md",
+		"lint": "node --run lint:ts && node --run lint:css && node --run lint:md",
 		"migrate": "oxlint-migrate",
-		"build:core": "tsc && rm dist/all.d.ts",
+		"build:core": "tsc && rm dist/all.d.ts && node --run lint:dist",
 		"build:gh-page": "tsc -p gh-page/tsconfig.json",
-		"build": "rm -rf dist/; npm run build:core && node build.js && npm run size && gsed -i '/^\\/\\/ /d' dist/main.js && eslint --no-config-lookup -c eslint.dist.js dist/*.min.js",
-		"server": "npm run test:end; http-server .. -c-1 --cors -s &",
+		"build": "rm -rf dist/; node --run build:core && node build.js && node --run size && gsed -i '/^\\/\\/ /d' dist/main.js && eslint --no-config-lookup -c eslint.dist.js dist/*.min.js",
+		"server": "node --run test:end; myServer .. &",
 		"test": "rm -rf test/dist/; tsc -p test/tsconfig.json && testUtil test/dist/test/test.js",
 		"test:regex": "node test/dist/test/optimizer.js",
 		"test:real": "node test/dist/test/real.js",
-		"test:end": "pkill -x http-server",
-		"size": "echo \"\n$(( $(gzip -c dist/wiki.min.js | wc -c) / 1024 )) kB\""
+		"test:end": "pkill -x my-server",
+		"size": "mySize dist/wiki.min.js"
 	},
 	"peerDependencies": {
 		"@shikijs/monaco": ">=1.25.0",
@@ -60,25 +61,23 @@
 		}
 	},
 	"dependencies": {
-		"@bhsd/browser": "^2.3.1",
+		"@bhsd/browser": "^2.5.0",
 		"@bhsd/cm-util": "^2.4.3",
-		"@bhsd/codemirror-mediawiki": "^4.8.2"
+		"@bhsd/codemirror-mediawiki": "^4.9.2"
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.2.0",
-		"@bhsd/test-util": "^3.3.1",
-		"@oxlint/migrate": "^1.94.0",
-		"@shikijs/monaco": "^4.6.0",
+		"@bhsd/code-standard": "^5.5.0",
+		"@bhsd/test-util": "^3.4.2",
+		"@shikijs/monaco": "^4.8.2",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.16.0",
-		"http-server": "^14.1.1",
-		"monaco-editor": "^0.57.0",
+		"eslint": "^10.17.0",
+		"monaco-editor": "^0.58.0",
 		"oniguruma-parser": "^0.12.2",
-		"oxlint": "^1.94.0",
-		"shiki": "^4.6.0",
-		"stylelint": "^18.1.0",
+		"oxlint": "^1.99.0",
+		"shiki": "^4.8.2",
+		"stylelint": "^18.3.0",
 		"typescript": "^6.0.3",
-		"types-mediawiki": "^2.1.0",
-		"wikiparser-node": "^2.2.1"
+		"types-mediawiki": "^2.2.0",
+		"wikiparser-node": "^2.4.0"
 	}
 }

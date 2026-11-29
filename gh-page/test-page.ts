@@ -9,7 +9,7 @@ import {
 import type {Test} from '@bhsd/test-util/parser';
 
 (async () => {
-	const tests: Test[] = await (await fetch('/wikiparser-node/test/parserTests.json')).json(),
+	const tests: Test[] = await (await fetch('/monaco-wiki/test/parserTests.json')).json(),
 		key = 'monaco-wiki-done',
 		dones = new Set(JSON.parse(localStorage.getItem(key)!) as string[]),
 		input = document.getElementById('search') as HTMLInputElement,
